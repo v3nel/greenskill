@@ -1,0 +1,32 @@
+{
+  "_avertissement": "Toutes les valeurs ci-dessous sont des HYPOTHÈSES de calcul, pas des mesures. Remplacez-les par les valeurs de la source que vous citez dans la restitution (et citez-la). Chaque paramètre a 3 niveaux : bas / median / haut.",
+
+  "wh_par_1k_tokens_sortie": {
+    "bas": 0.2, "median": 0.6, "haut": 3.0,
+    "_note": "Énergie d'inférence par 1000 tokens générés. Ordre de grandeur reconstruit à partir d'estimations publiques par requête (quelques dixièmes de Wh pour quelques centaines de tokens). Les grands modèles se situent plutôt vers le haut. À sourcer."
+  },
+  "wh_par_1k_tokens_entree": {
+    "bas": 0.005, "median": 0.03, "haut": 0.15,
+    "_note": "Le traitement des tokens d'entrée (prefill) coûte bien moins par token que la génération. À sourcer."
+  },
+  "wh_par_1k_tokens_cache": {
+    "bas": 0.0005, "median": 0.003, "haut": 0.015,
+    "_note": "Tokens relus depuis le cache de prompt : environ 10 fois moins de calcul que des tokens d'entrée neufs. À sourcer."
+  },
+  "puissance_par_coeur_w": {
+    "bas": 5, "median": 12, "haut": 25,
+    "_note": "Puissance attribuée à 1 cœur CPU actif, pour convertir des secondes CPU en Wh. À remplacer par une mesure RAPL/Scaphandre si possible."
+  },
+  "pue": {
+    "bas": 1.1, "median": 1.4, "haut": 1.6,
+    "_note": "Power Usage Effectiveness du datacenter qui exécute le code corrigé (côté serveur)."
+  },
+  "kwh_par_go_reseau": {
+    "bas": 0.006, "median": 0.03, "haut": 0.1,
+    "_note": "Énergie par Go transféré. Les études divergent d'un ordre de grandeur : donnez toujours la fourchette."
+  },
+  "gco2_par_kwh": {
+    "france": 50, "monde": 480,
+    "_note": "Intensité carbone de l'électricité (ordre de grandeur, analyse de cycle de vie pour la France, moyenne mondiale). À sourcer (ADEME / RTE / Ember / AIE)."
+  }
+}
